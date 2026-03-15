@@ -1,31 +1,28 @@
 /**
  * Tela de Cadastro
  * React Native com Expo - Prof. Crispim Luiz Martins
+ * Usa componente Input reutilizável e navegação do AppNavigation
  */
 import React, { useState } from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   Alert,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
+import { Input } from '../../components/input';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../routes/AppNavigation';
 import { styles } from './styles';
-
-type RootStackParamList = {
-  Login: undefined;
-  Cadastro: undefined;
-};
 
 type CadastroScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Cadastro'>;
 };
 
 export function CadastroScreen({ navigation }: CadastroScreenProps) {
+  // useState: estado dos campos do formulário (PDF 06 - Hooks)
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -46,44 +43,30 @@ export function CadastroScreen({ navigation }: CadastroScreenProps) {
       <Text style={styles.title}>Página de Cadastro</Text>
 
       <Text style={styles.label}>Nome</Text>
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Digite seu nome"
-          placeholderTextColor="#9E9E9E"
-          value={nome}
-          onChangeText={setNome}
-        />
-        <MaterialIcons name="person" size={24} color="#9E9E9E" />
-      </View>
+      <Input
+        placeholder="Digite seu nome"
+        value={nome}
+        onChangeText={setNome}
+        icon="person"
+      />
 
       <Text style={styles.label}>Email</Text>
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Digite seu email"
-          placeholderTextColor="#9E9E9E"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-        <MaterialIcons name="email" size={24} color="#9E9E9E" />
-      </View>
+      <Input
+        placeholder="Digite seu email"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        icon="email"
+      />
 
       <Text style={styles.label}>Senha</Text>
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Digite sua senha"
-          placeholderTextColor="#9E9E9E"
-          value={senha}
-          onChangeText={setSenha}
-          secureTextEntry
-        />
-        <MaterialIcons name="lock" size={24} color="#9E9E9E" />
-      </View>
+      <Input
+        placeholder="Digite sua senha"
+        value={senha}
+        onChangeText={setSenha}
+        secureTextEntry
+        icon="lock"
+      />
 
       <TouchableOpacity style={styles.button} onPress={handleCadastro}>
         <Text style={styles.buttonText}>Cadastrar</Text>

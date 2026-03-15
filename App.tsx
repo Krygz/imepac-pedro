@@ -1,50 +1,21 @@
 /**
- * App principal - Navegação Stack
- * React Native com Expo - Prof. Crispim Luiz Martins
+ * App principal - Navegação Drawer + Stack
+ * React Native com Expo - Prof. Crispim Luiz Martins (PDF 05/06)
+ * GestureHandlerRootView necessário para o Drawer (gestos)
  */
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { LoginScreen } from './src/pages/login';
-import { CadastroScreen } from './src/pages/cadastro';
-import { themes } from './src/global/themes';
-
-export type RootStackParamList = {
-  Login: undefined;
-  Cadastro: undefined;
-};
-
-const Stack = createNativeStackNavigator<RootStackParamList>();
+import { AppNavigation } from './src/routes/AppNavigation';
 
 export default function App() {
   return (
-    <NavigationContainer>
-      <StatusBar style="dark" />
-      <Stack.Navigator
-        initialRouteName="Login"
-        screenOptions={{
-          headerStyle: {
-            backgroundColor: themes.colors.primary,
-          },
-          headerTintColor: themes.colors.onPrimary,
-          headerTitleStyle: {
-            fontWeight: 'bold',
-            fontSize: 18,
-          },
-        }}
-      >
-        <Stack.Screen
-          name="Login"
-          component={LoginScreen}
-          options={{ title: 'Login' }}
-        />
-        <Stack.Screen
-          name="Cadastro"
-          component={CadastroScreen}
-          options={{ title: 'Cadastro' }}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <NavigationContainer>
+        <StatusBar style="dark" />
+        <AppNavigation />
+      </NavigationContainer>
+    </GestureHandlerRootView>
   );
 }

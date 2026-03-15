@@ -1,78 +1,70 @@
 # imepac-pedro-sa
 
-Aplicativo mobile desenvolvido com **React Native** e **Expo** (versão mais recente compatível), baseado no curso do Prof. Crispim Luiz Martins.
+Aplicativo mobile desenvolvido com **React Native** e **Expo** (SDK 51+), baseado no curso do Prof. Crispim Luiz Martins (PDFs 05 e 06).
 
 ## Funcionalidades
 
-- **Tela de Login**: Campos de email e senha com ícones MaterialIcons, botão de login e temas personalizados
-- **Tela de Cadastro**: Campos de nome, email e senha com ícones e validação
-- **Navegação**: Stack navigation entre Login e Cadastro usando React Navigation
+- **Login**: Componente `Input` reutilizável (forwardRef), getLogin com navegação para Home
+- **Cadastro**: Formulário com Input e temas
+- **Home**: Tela principal após login (Drawer)
+- **Perfil**: Formulário completo com useRef para focus no primeiro campo
+- **Lista de Produtos**: FlatList + useEffect + fetch em API pública (jsonplaceholder)
+- **Contato**: Formulário simples
+- **Configurações**: Tela de ajustes
+- **Navegação**: Stack (Login, Cadastro) + Drawer (Home, Perfil, Produtos, Contato, Configurações)
 
 ## Estrutura do Projeto
 
 ```
 imepac-pedro-sa/
-├── App.tsx                 # Navegador principal
+├── App.tsx                      # Root com GestureHandlerRootView e NavigationContainer
 ├── src/
 │   ├── @types/
-│   │   └── png.ts          # Tipagem para imagens PNG
-│   ├── assets/             # Imagens e ícones
+│   │   └── png.ts
+│   ├── components/
+│   │   └── input/
+│   │       ├── index.tsx        # Input reutilizável (forwardRef)
+│   │       └── styles.ts
 │   ├── global/
-│   │   └── themes.tsx      # Temas e cores do app
+│   │   └── themes.tsx
+│   ├── routes/
+│   │   └── AppNavigation.tsx     # Drawer + Stack, RootStackParamList
 │   └── pages/
 │       ├── login/
-│       │   ├── index.tsx   # Tela de Login
-│       │   └── styles.ts   # Estilos da tela de Login
-│       └── cadastro/
-│           ├── index.tsx   # Tela de Cadastro
-│           └── styles.ts  # Estilos da tela de Cadastro
+│       ├── cadastro/
+│       ├── home/
+│       ├── perfil/
+│       ├── lista-produtos/
+│       ├── contato/
+│       └── configuracoes/
 ```
 
-## Pré-requisitos
+## Hooks utilizados (PDF 06)
 
-- Node.js (v18 ou superior)
-- npm ou yarn
-- Expo Go no celular (para teste em dispositivo físico)
+- **useState**: Login, Cadastro, Perfil, Contato, ListaProdutos
+- **useEffect**: ListaProdutos (fetch API), Perfil (focus no primeiro campo)
+- **useRef**: Perfil (focus automático no campo Nome)
 
-## Instalação
+## Instalação e execução
 
-1. **Clone ou acesse o projeto**:
-   ```bash
-   cd imepac-pedro-sa
-   ```
-
-2. **Instale as dependências** (se ainda não instalou):
-   ```bash
-   npm install
-   ```
-
-3. **Dependências já incluídas**:
-   - expo
-   - react-native
-   - @react-navigation/native
-   - @react-navigation/native-stack
-   - react-native-screens
-   - react-native-safe-area-context
-   - @expo/vector-icons (incluído no Expo)
-
-## Executando o App
+Comando completo para instalar dependências e iniciar o app:
 
 ```bash
+cd imepac-pedro-sa
+npm install
 npx expo start
 ```
 
-- **Expo Go**: Escaneie o QR Code com o app Expo Go (celular e computador na mesma rede)
-- **Android**: Pressione `a` no terminal para abrir no emulador
-- **iOS**: Pressione `i` no terminal (apenas em Mac)
+Dependências já incluídas: `@react-navigation/native`, `@react-navigation/native-stack`, `@react-navigation/drawer`, `react-native-screens`, `react-native-safe-area-context`, `react-native-gesture-handler`, `react-native-reanimated`, `expo`, `@expo/vector-icons`.
+
+- **Expo Go**: Escaneie o QR Code (celular e computador na mesma rede)
+- **Android**: Pressione `a` no terminal
+- **iOS**: Pressione `i` no terminal (Mac)
 
 ## Tecnologias
 
-- React Native com Expo
+- React Native com Expo (SDK 55)
 - TypeScript
-- React Navigation (Native Stack)
+- React Navigation (Stack + Drawer)
 - MaterialIcons (@expo/vector-icons)
-
-## Referências
-
-- [Documentação Expo](https://docs.expo.dev)
-- [React Navigation](https://reactnavigation.org)
+- API: https://jsonplaceholder.typicode.com/posts

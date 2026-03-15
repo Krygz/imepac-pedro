@@ -17,6 +17,11 @@ export const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: 'bold',
     color: themes.colors.onBackground,
+    marginBottom: themes.spacing.sm,
+  },
+  welcome: {
+    fontSize: 18,
+    color: themes.colors.onSurface,
     marginBottom: themes.spacing.xl,
   },
   label: {
