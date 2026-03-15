@@ -1,9 +1,9 @@
 /**
- * Lista de Produtos - FlatList + useEffect + fetch API
- * PDF 06 - useEffect para carregar dados da API; lista com FlatList
- * API pública: https://jsonplaceholder.typicode.com/posts
+ * Lista de Produtos (PDF 06 – Hooks e trabalho)
+ * FlatList com cards (título, descrição, preço fictício). API: jsonplaceholder.typicode.com/posts.
+ * SearchInput no topo (useState para filtrar). useEffect + useState para carregar dados.
  */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   View,
   Text,
@@ -11,8 +11,11 @@ import {
   ActivityIndicator,
   ListRenderItem,
 } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Input } from '../../components/input';
 import { DrawerScreenProps } from '@react-navigation/drawer';
 import { MainDrawerParamList } from '../../routes/AppNavigation';
+import { themes } from '../../global/themes';
 import { styles } from './styles';
 
 type Post = {
@@ -23,13 +26,17 @@ type Post = {
 
 type ListaProdutosScreenProps = DrawerScreenProps<MainDrawerParamList, 'ListaProdutos'>;
 
+// Preço fictício baseado no id para exibição
+function precoFicticio(id: number): string {
+  return `R$ ${((id % 50) + 10).toFixed(2).replace('.', ',')}`;
+}
+
 export function ListaProdutosScreen({ navigation }: ListaProdutosScreenProps) {
-  // useState: lista de itens, loading e erro (PDF 06 - Hooks)
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
 
-  // useEffect: busca dados da API ao montar a tela (PDF 06 - fetch + useEffect)
   useEffect(() => {
     async function carregarDados() {
       try {
@@ -48,10 +55,17 @@ export function ListaProdutosScreen({ navigation }: ListaProdutosScreenProps) {
     carregarDados();
   }, []);
 
+  const filteredPosts = useMemo(() => {
+    if (!search.trim()) return posts;
+    const s = search.toLowerCase().trim();
+    return posts.filter((p) => p.title.toLowerCase().includes(s) || p.body.toLowerCase().includes(s));
+  }, [posts, search]);
+
   const renderItem: ListRenderItem<Post> = ({ item }) => (
-    <View style={styles.item}>
-      <Text style={styles.itemTitle}>{item.title}</Text>
-      <Text style={styles.itemBody} numberOfLines={2}>{item.body}</Text>
+    <View style={styles.card}>
+      <Text style={styles.cardTitle} numberOfLines={2}>{item.title}</Text>
+      <Text style={styles.cardBody} numberOfLines={2}>{item.body}</Text>
+      <Text style={styles.cardPrice}>{precoFicticio(item.id)}</Text>
     </View>
   );
 
@@ -60,7 +74,7 @@ export function ListaProdutosScreen({ navigation }: ListaProdutosScreenProps) {
   if (loading) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color="#6200EE" />
+        <ActivityIndicator size="large" color={themes.colors.primary} />
         <Text style={styles.loadingText}>Carregando produtos...</Text>
       </View>
     );
@@ -69,17 +83,33 @@ export function ListaProdutosScreen({ navigation }: ListaProdutosScreenProps) {
   if (error) {
     return (
       <View style={styles.error}>
+        <MaterialIcons name="error-outline" size={48} color={themes.colors.error} />
         <Text style={styles.errorText}>Erro: {error}</Text>
       </View>
     );
   }
 
   return (
-    <FlatList
-      data={posts}
-      renderItem={renderItem}
-      keyExtractor={keyExtractor}
-      contentContainerStyle={styles.list}
-    />
+    <View style={styles.container}>
+      <View style={styles.searchWrap}>
+        <Input
+          placeholder="Buscar por título ou descrição..."
+          value={search}
+          onChangeText={setSearch}
+          icon="search"
+        />
+      </View>
+      <FlatList
+        data={filteredPosts}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        contentContainerStyle={styles.list}
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>
+            {search.trim() ? `Nenhum resultado para "${search}"` : 'Nenhum item na lista.'}
+          </Text>
+        }
+      />
+    </View>
   );
 }

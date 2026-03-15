@@ -1,8 +1,8 @@
 /**
- * Componente Input reutilizável com forwardRef
- * PDF 05 - "VAMOS CRIAR UM COMPONENTE PARA TESTE"
- * Permite ref para focus automático (useRef) e recebe placeholder, value, onChangeText,
- * secureTextEntry, keyboardType e ícone opcional.
+ * Componente Input reutilizável (PDF 05 – "VAMOS CRIAR UM COMPONENTE PARA TESTE")
+ * Usa forwardRef para permitir ref (ex.: focus automático com useRef no Perfil).
+ * Props: placeholder, value, onChangeText, secureTextEntry, keyboardType, icon.
+ * Ícones: MaterialIcons de @expo/vector-icons (name="person", "email", "lock", etc.).
  */
 import React, { forwardRef } from 'react';
 import { View, TextInput, TextInputProps } from 'react-native';
@@ -35,6 +35,14 @@ export const Input = forwardRef<TextInput, InputProps>(
   ) => {
     return (
       <View style={styles.container}>
+        {icon && (
+          <MaterialIcons
+            name={icon}
+            size={24}
+            color={themes.colors.placeholder}
+            style={styles.icon}
+          />
+        )}
         <TextInput
           ref={ref}
           style={styles.input}
@@ -48,14 +56,6 @@ export const Input = forwardRef<TextInput, InputProps>(
           autoCorrect={keyboardType === 'email-address' ? false : true}
           {...rest}
         />
-        {icon && (
-          <MaterialIcons
-            name={icon}
-            size={24}
-            color={themes.colors.placeholder}
-            style={styles.icon}
-          />
-        )}
       </View>
     );
   }

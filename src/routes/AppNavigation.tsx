@@ -1,8 +1,11 @@
 /**
- * Navegação avançada - Drawer + Stack
- * PDF 05 - Stack com Login/Cadastro; após login, Drawer com Home e demais telas
+ * Navegação – PDF 05 – React Components
+ * Stack: Login, Cadastro, Main (Drawer). RootStackParamList: Login, Cadastro, Main.
+ * Drawer (após login): Home, Perfil, ListaProdutos, Contato, Configurações.
+ * Login usa navigation.navigate("Main", { screen: "Home" }) para ir à Home.
  */
 import React from 'react';
+import { NavigatorScreenParams } from '@react-navigation/native';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { themes } from '../global/themes';
@@ -14,14 +17,7 @@ import { ListaProdutosScreen } from '../pages/lista-produtos';
 import { ContatoScreen } from '../pages/contato';
 import { ConfiguracoesScreen } from '../pages/configuracoes';
 
-// Stack raiz: Login, Cadastro e Main (Drawer)
-export type RootStackParamList = {
-  Login: undefined;
-  Cadastro: undefined;
-  Main: undefined;
-};
-
-// Drawer (após login): telas principais
+// Drawer (após login): telas principais. Declarado antes para usar em RootStackParamList.
 export type MainDrawerParamList = {
   Home: undefined;
   Perfil: undefined;
@@ -30,8 +26,12 @@ export type MainDrawerParamList = {
   Configuracoes: undefined;
 };
 
-// Para telas que precisam do Root (Login usa navigate('Main') = Drawer)
-export type RootStackParamListFull = RootStackParamList & MainDrawerParamList;
+// Stack raiz: Login, Cadastro e Main (Drawer). Main aceita screen para navegar direto (ex: Home).
+export type RootStackParamList = {
+  Login: undefined;
+  Cadastro: undefined;
+  Main: NavigatorScreenParams<MainDrawerParamList> | undefined;
+};
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Drawer = createDrawerNavigator<MainDrawerParamList>();

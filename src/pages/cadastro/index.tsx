@@ -1,7 +1,7 @@
 /**
- * Tela de Cadastro
- * React Native com Expo - Prof. Crispim Luiz Martins
- * Usa componente Input reutilizável e navegação do AppNavigation
+ * Tela de Cadastro (PDF 03 – Criando nossa segunda tela)
+ * useState para nome, email, senha. handleCadastro com validação e Alert.
+ * Após sucesso: Alert + navigation.navigate("Login"). Campos com Input + ícones (person, email, lock).
  */
 import React, { useState } from 'react';
 import {
@@ -27,12 +27,27 @@ export function CadastroScreen({ navigation }: CadastroScreenProps) {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
 
+  // handleCadastro: valida, mostra Alert e navega para Login (PDF 03). Web: window.alert + navigate.
   const handleCadastro = () => {
     if (!nome || !email || !senha) {
-      Alert.alert('Erro', 'Preencha todos os campos');
+      if (Platform.OS === 'web') {
+        window.alert('Preencha todos os campos');
+      } else {
+        Alert.alert('Erro', 'Preencha todos os campos');
+      }
       return;
     }
-    Alert.alert('Sucesso', 'Cadastro realizado com sucesso!');
+    // PDF 03: após sucesso, Alert + navegação para Login (navigation.navigate("Login"))
+    if (Platform.OS === 'web') {
+      window.alert('Cadastro realizado com sucesso!');
+      navigation.navigate('Login');
+    } else {
+      Alert.alert(
+        'Sucesso',
+        'Cadastro realizado com sucesso!',
+        [{ text: 'OK', onPress: () => navigation.navigate('Login') }]
+      );
+    }
   };
 
   return (

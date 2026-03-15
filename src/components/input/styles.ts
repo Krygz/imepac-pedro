@@ -21,12 +21,12 @@ export const styles = StyleSheet.create({
   input: {
     flex: 1,
     height: 40,
-    marginRight: themes.spacing.sm,
+    marginLeft: themes.spacing.sm,
     fontSize: 16,
     color: themes.colors.onBackground,
     paddingVertical: 0,
   },
   icon: {
-    marginLeft: themes.spacing.xs,
+    marginRight: themes.spacing.xs,
   },
 });

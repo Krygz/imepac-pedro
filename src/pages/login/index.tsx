@@ -1,11 +1,11 @@
 /**
- * Tela de Login
- * PDF 05 - Usa componente Input reutilizável e getLogin com navigation.navigate("Home")
- * Hooks: useState para email e senha
+ * Tela de Login (PDF 05 – React Components)
+ * Usa componente <Input /> reutilizável (import from "../../components/input").
+ * Após sucesso: Alert e navigation.navigate para Home (via Main/Drawer).
+ * Hooks: useState para email e senha (PDF 06).
  */
 import React, { useState } from 'react';
 import {
-  View,
   Text,
   TouchableOpacity,
   Alert,
@@ -17,23 +17,36 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../routes/AppNavigation';
 import { styles } from './styles';
 
+// Tipagem da navegação: tela Login do Stack (PDF 05 – navigation tipado)
 type LoginScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Login'>;
 };
 
 export function LoginScreen({ navigation }: LoginScreenProps) {
-  // useState: gerencia o estado dos campos email e senha (PDF 06 - Hooks)
+  // useState: estado dos campos email e senha (PDF 06 – Hooks)
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
 
-  // Simula getLogin() - após sucesso navega para Home (PDF 05)
+  // getLogin: valida campos, mostra Alert e navega para Home (PDF 05). Web: window.alert + navigate.
   const getLogin = () => {
     if (!email || !senha) {
-      Alert.alert('Erro', 'Preencha todos os campos');
+      if (Platform.OS === 'web') {
+        window.alert('Preencha todos os campos');
+      } else {
+        Alert.alert('Erro', 'Preencha todos os campos');
+      }
       return;
     }
-    Alert.alert('Sucesso', 'Login realizado com sucesso!');
-    navigation.navigate('Main');
+    if (Platform.OS === 'web') {
+      window.alert('Login realizado com sucesso!');
+      navigation.navigate('Main', { screen: 'Home' });
+    } else {
+      Alert.alert(
+        'Sucesso',
+        'Login realizado com sucesso!',
+        [{ text: 'OK', onPress: () => navigation.navigate('Main', { screen: 'Home' }) }]
+      );
+    }
   };
 
   return (

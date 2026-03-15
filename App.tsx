@@ -1,7 +1,7 @@
 /**
- * App principal - Navegação Drawer + Stack
- * React Native com Expo - Prof. Crispim Luiz Martins (PDF 05/06)
- * GestureHandlerRootView necessário para o Drawer (gestos)
+ * App principal – React Native com Expo (PDF 01/04 – Prof. Crispim Luiz Martins)
+ * Navegação: Stack (Login/Cadastro) + Drawer (Home, Perfil, Produtos, Contato, Configurações).
+ * GestureHandlerRootView é necessário para o Drawer (gestos).
  */
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';

@@ -1,11 +1,18 @@
 /**
- * Temas personalizados do aplicativo
- * Cores e estilos globais conforme curso React Native - Prof. Crispim Luiz Martins
+ * Temas personalizados do aplicativo (PDF 02 – React Native parte 02)
+ * Cores exatamente como no slide do Prof. Crispim Luiz Martins:
+ * primary, secondary, lightGray, gray, black, white, bgScreen, corDeFundo.
  */
 export const themes = {
   colors: {
     primary: '#6200EE',
     secondary: '#03DAC6',
+    lightGray: '#D3D3D3',
+    gray: '#9E9E9E',
+    black: '#000000',
+    white: '#FFFFFF',
+    bgScreen: '#FFFFFF',
+    corDeFundo: '#F5F5F5',
     background: '#FFFFFF',
     surface: '#F5F5F5',
     error: '#B00020',

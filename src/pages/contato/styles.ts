@@ -1,5 +1,5 @@
 /**
- * Estilos da tela Contato - formulário simples
+ * Estilos da tela Contato – temas globais (PDF 02)
  */
 import { StyleSheet } from 'react-native';
 import { themes } from '../../global/themes';
@@ -7,13 +7,21 @@ import { themes } from '../../global/themes';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: themes.colors.background,
+    backgroundColor: themes.colors.bgScreen,
+  },
+  scroll: {
     padding: themes.spacing.lg,
+    paddingBottom: themes.spacing.xl * 2,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
     color: themes.colors.onBackground,
+    marginBottom: themes.spacing.xs,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: themes.colors.onSurface,
     marginBottom: themes.spacing.xl,
   },
   label: {
@@ -24,7 +32,7 @@ export const styles = StyleSheet.create({
   },
   button: {
     height: 48,
-    borderRadius: themes.borderRadius.full,
+    borderRadius: themes.borderRadius.md,
     backgroundColor: themes.colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
